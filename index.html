@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faiz Rahman: game developer portfolio</title>
+<meta name="claude:search" content="Portfolio of Faiz Rahman, a software engineer and Unity game developer, set in an original post-outbreak city built with Three.js. Scroll to walk down a flooded, overgrown street past projects, skills and contact details. Rain, drifting spores and a cursor-aimed flashlight give it a survival game mood.">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;900&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--moss:#17211a;--concrete:#d8d6c6;--lichen:#a9b77c;--rust:#b4592c;--ochre:#e0b24a;--fog:#6f7f72}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fog);color:var(--concrete);font:400 17px/1.6 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:'Big Shoulders Display',Impact,sans-serif;line-height:.95}
+a{color:var(--ochre)} :focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#world{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+#shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(8,14,10,.7))}
+header{position:fixed;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px clamp(16px,4vw,48px);background:linear-gradient(rgba(12,18,13,.95) 65%,transparent)}
+nav{display:flex;gap:18px}nav a{color:var(--concrete);text-decoration:none;font-weight:600;text-shadow:0 1px 6px #000}nav a:hover{color:var(--ochre)}
+.tools{display:flex;gap:8px}
+button{font:600 14px Barlow,system-ui,sans-serif;color:var(--concrete);background:rgba(23,33,26,.8);border:1px solid rgba(216,214,198,.4);padding:7px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ochre);color:var(--moss);border-color:var(--ochre)}
+main{position:relative;z-index:2}
+section{scroll-margin-top:0;min-height:120vh;display:flex;align-items:center;padding:120px clamp(16px,6vw,88px) 90px}
+.board{width:min(560px,100%);background:rgba(20,29,22,.86);border-left:6px solid var(--rust);padding:clamp(22px,3vw,36px)}
+.board h2{font-size:clamp(42px,6vw,68px);font-weight:900;margin-bottom:14px}
+.right{justify-content:flex-end}
+#load{position:fixed;z-index:4;right:16px;bottom:12px;font-size:14px;background:rgba(12,18,13,.85);padding:6px 12px}
+</style>
+<canvas id="world" aria-hidden="true"></canvas><div id="shade"></div><div id="load" role="status">Loading the city…</div>
+<header>
+  <nav><a href="#work">Games</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#radio">Contact</a></nav>
+  <div class="tools"><button id="torch" aria-pressed="true">Flashlight (F)</button><button id="sound" aria-pressed="true">Rain sound</button><button id="quality" aria-pressed="true">High detail</button></div>
+</header>
+<main>
+<style>
+#top{min-height:100vh;align-items:flex-end;padding-bottom:11vh}
+#top h1{font-size:clamp(72px,15vw,210px);font-weight:900;text-shadow:0 6px 30px rgba(0,0,0,.65)}
+#top p{font-size:clamp(18px,2.2vw,24px);max-width:34ch;text-shadow:0 1px 8px #000;margin:14px 0 22px}
+.go{display:inline-block;background:var(--ochre);color:var(--moss);font-weight:600;padding:12px 22px;text-decoration:none}
+</style>
+<section id="top"><div>
+  <h1>Faiz Rahman</h1>
+  <p>Software engineer and game developer. Gameplay, physics and UI in Unity.</p>
+  <a class="go" href="#work">Walk into the city</a>
+</div></section>
+<style>
+details{border-top:1px solid rgba(216,214,198,.25);padding:14px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary h3{font-size:32px;font-weight:600}summary::after{content:'+';font-size:26px;color:var(--ochre)}
+details[open] summary::after{content:'−'}
+details p{margin-top:8px}.meta{color:var(--lichen);font-size:15px}
+.note{font-size:14px;color:var(--ochre);margin-bottom:10px}
+</style>
+<!-- EDIT HERE: to add a project, copy one <details>...</details> block below and change the text. -->
+<section id="work"><div class="board">
+  <h2>Games</h2>
+  <details open><summary><h3>Faultline</h3></summary><p class="meta">3D earthquake survival simulator, Unity, C#</p><p>My final year university project, built with my group. It teaches the hazards and safe spots in a typical suburban house and how to survive a real quake. Assets made in Blender.</p><p><a href="https://github.com/faizrh-git/Faultline">View on GitHub</a></p></details>
+  <details><summary><h3>Hell To Pay</h3></summary><p class="meta">First-person shooter, Unity, C#, pre-alpha</p><p>A low-poly shooter where you play a private detective taking on cases. A playable demo is available.</p><p><a href="https://faizz209.itch.io/dont-blink">Play the demo on itch.io</a></p></details>
+  <details><summary><h3>Space Shooter</h3></summary><p class="meta">2D arcade shooter, Unity, C#</p><p>A top-down arcade-style space shooter for desktop.</p><p><a href="https://faizz209.itch.io/2d-space-shooter">Play on itch.io</a></p></details>
+  <details><summary><h3>Solar Space Model</h3></summary><p class="meta">3D model, Unity, C#</p><p>My first Unity 3D project: the planets revolving around the sun. I made it to learn the Unity interface and basic C# scripting.</p><p><a href="https://faizz209.itch.io/solar-system">View on itch.io</a></p></details>
+</div></section>
+<section id="about" class="right"><div class="board">
+  <h2>About</h2>
+  <p>I'm a software engineer who builds 2D and 3D games in Unity and Godot. I care most about gameplay programming, game design, physics and making games that feel good to play.</p>
+  <p style="margin-top:14px">I interned remotely at AIRIDEV Studios, implementing gameplay mechanics and assets for mobile games and helping keep the code correct. I'm finishing a BS in Software Engineering at NUCES (2022 to 2026) and took part in the Mindstorm Summer 2024 Game Jam in Lahore.</p>
+  <p style="margin-top:14px">I'm open to game development roles.</p>
+</div></section>
+<style>
+#skills dl{display:grid;grid-template-columns:max-content 1fr;gap:12px 22px}
+#skills dt{font:600 22px 'Big Shoulders Display',Impact,sans-serif;color:var(--lichen)}
+</style>
+<section id="skills"><div class="board">
+  <h2>In the pack</h2>
+  <dl>
+    <dt>Languages</dt><dd>C#, C++</dd>
+    <dt>Game dev</dt><dd>Unity, gameplay programming, physics systems, UI development</dd>
+    <dt>Engineering</dt><dd>OOP, data structures and algorithms, GitHub, quality assurance, requirements engineering</dd>
+  </dl>
+</div></section>
+<style>
+#radio{align-items:flex-end;justify-content:center;min-height:100vh;padding-bottom:8vh}
+#radio .board{text-align:center;border-left:0;border-top:6px solid var(--rust)}
+#mail{font-size:22px;font-weight:600;margin:16px 0 12px;user-select:all}
+#links{margin-top:18px}
+</style>
+<section id="radio"><div class="board">
+  <h2>Anyone out there?</h2>
+  <p>You reached the radio tower. Send a signal.</p>
+  <p id="mail">faizrh209@gmail.com</p>
+  <button id="copy">Copy email</button>
+  <p id="links"><a href="https://www.linkedin.com/in/faiz-rahman-8826332b8/">LinkedIn</a> · <a href="https://faizz209.itch.io/">itch.io</a> · <a href="https://github.com/faizrh-git">GitHub</a></p>
+</div></section>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+const $=id=>document.getElementById(id);
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('mail').textContent);$('copy').textContent='Email copied'}catch{$('copy').textContent='Select the address above to copy'}};
+let audio,playing=true;
+const setupAudio=()=>{if(audio)return;audio=new AudioContext();const b=audio.createBuffer(1,audio.sampleRate*3,audio.sampleRate),d=b.getChannelData(0);let l=0;
+  for(let i=0;i<d.length;i++){const w=Math.random()*2-1;l=(l+.04*w)/1.04;d[i]=l*2.2+w*.12+(Math.random()<.0006?w*.7:0)}
+  const s=audio.createBufferSource();s.buffer=b;s.loop=true;const g=audio.createGain();g.gain.value=.22;s.connect(g).connect(audio.destination);s.start();if(!playing)audio.suspend()};
+$('sound').onclick=()=>{setupAudio();playing=!playing;playing?audio.resume():audio.suspend();$('sound').setAttribute('aria-pressed',playing)};
+// browsers block sound until the page is touched, so start it on the first click, tap or key press anywhere
+const wake=()=>{setupAudio();if(playing)audio.resume();removeEventListener('pointerdown',wake);removeEventListener('keydown',wake)};
+addEventListener('pointerdown',wake);addEventListener('keydown',wake);
+
+try{
+const THREE=await import('three');
+const add=async n=>import('three/addons/'+n+'.js');
+const [{mergeGeometries},{EffectComposer},{RenderPass},{UnrealBloomPass},{ShaderPass},{OutputPass},{Reflector}]=await Promise.all(['utils/BufferGeometryUtils','postprocessing/EffectComposer','postprocessing/RenderPass','postprocessing/UnrealBloomPass','postprocessing/ShaderPass','postprocessing/OutputPass','objects/Reflector'].map(add));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let high=!(matchMedia('(pointer: coarse)').matches||innerWidth<700);
+let seed=11;const rnd=(a=1,b=0)=>{seed=(seed*16807)%2147483647;return b+(seed/2147483647)*(a-b)};
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const renderer=new THREE.WebGLRenderer({canvas:$('world'),powerPreference:'high-performance'});
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene(),FOG=0x8b978f;
+scene.fog=new THREE.FogExp2(FOG,.0135);
+const camera=new THREE.PerspectiveCamera(60,1,.1,600);scene.add(camera);
+
+// overcast sky, also used to light the materials
+const flash={value:0},time={value:0};
+const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{t:time,f:flash},
+vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+fragmentShader:`varying vec3 d;uniform float t,f;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.55);}
+float n(vec2 p){vec2 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+1.),u.x),u.y);}
+void main(){vec3 v=normalize(d);vec2 p=v.xz/(abs(v.y)+.18)*1.6+t*.008;float c=0.,a=.5;for(int i=0;i<5;i++){c+=a*n(p);p*=2.1;a*=.5;}
+vec3 col=mix(vec3(.11,.15,.15),vec3(.55,.59,.55),smoothstep(.3,.75,c));
+col+=vec3(.7,.55,.32)*pow(max(dot(v,normalize(vec3(.25,.22,-1.))),0.),9.);
+col=mix(vec3(.26,.31,.28),col,smoothstep(.0,.28,v.y));col+=f*vec3(.5,.55,.65)*c;gl_FragColor=vec4(col,1.);}`});
+const sky=new THREE.Mesh(new THREE.SphereGeometry(400,32,20),skyMat);scene.add(sky);
+const pm=new THREE.PMREMGenerator(renderer),es=new THREE.Scene();es.add(sky.clone());
+scene.environment=pm.fromScene(es,0,.1,500).texture;
+const hemi=new THREE.HemisphereLight(0xc4d6d2,0x2a2a1a,.7);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffd7a0,2.6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-35,right:35,top:45,bottom:-45,near:1,far:130});sun.shadow.bias=-.0004;sun.shadow.normalBias=.04;scene.add(sun,sun.target);
+const torch=new THREE.SpotLight(0xfff0cc,520,65,.3,.55,1.4);torch.position.set(.45,-.35,0);camera.add(torch,torch.target);torch.target.position.set(0,0,-10);
+
+const manager=new THREE.LoadingManager(()=>$('load').remove());manager.onError=()=>$('load')&&($('load').textContent='Some textures did not load');
+const loader=new THREE.TextureLoader(manager);
+const T=(n,color=true,rx=1,ry=1)=>{const t=loader.load('tex/'+n+'.jpg');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;if(color)t.colorSpace=THREE.SRGBColorSpace;return t};
+const canvas=(w,h,draw,color=true)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);if(color)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t};
+const std=o=>new THREE.MeshStandardMaterial(o);
+
+// static geometry is collected per material, mapped in world units, then merged
+const bins=new Map();
+const put=(g,m,x,y,z,rx=0,ry=0,rz=0,scale=.22)=>{g=g.index?g.toNonIndexed():g;g.applyMatrix4(new THREE.Matrix4().compose(V(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz)),V(1,1,1)));
+  const p=g.attributes.position,n=g.attributes.normal,uv=new Float32Array(p.count*2),c=new Float32Array(p.count*3);
+  for(let i=0;i<p.count;i++){const ax=Math.abs(n.getX(i)),ay=Math.abs(n.getY(i)),az=Math.abs(n.getZ(i));
+    const u=ax>ay&&ax>az?p.getZ(i):p.getX(i),v=ay>=ax&&ay>=az?p.getZ(i):p.getY(i);uv.set([u*scale,v*scale],i*2);
+    const ao=.38+.62*Math.min(1,Math.max(0,p.getY(i))/7);c.set([ao,ao,ao],i*3)}
+  g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setAttribute('color',new THREE.BufferAttribute(c,3));
+  if(!bins.has(m))bins.set(m,[]);bins.get(m).push(g)};
+const box=(w,h,d,m,x,y,z,rx,ry,rz,s)=>put(new THREE.BoxGeometry(w,h,d),m,x,y,z,rx,ry,rz,s);
+const flush=()=>{for(const[m,g]of bins){const o=new THREE.Mesh(mergeGeometries(g),m);o.castShadow=o.receiveShadow=true;scene.add(o)}bins.clear()};
+
+const concMap=T('conc'),concN=T('conc_n',false);
+const conc=[0xb9b5a8,0xa98d7a,0x8f9c97].map(color=>std({map:concMap,normalMap:concN,color,roughness:.85,vertexColors:true}));
+const inside=std({color:0x141815,roughness:1,vertexColors:true});
+const glass=std({color:0x32443f,roughness:.06,metalness:.9,vertexColors:true,side:THREE.DoubleSide});
+const steel=std({color:0x4a3024,roughness:.65,metalness:.7,vertexColors:true});
+const wood=std({color:0x5a4830,roughness:.9,vertexColors:true});
+const rubble=std({map:T('rubble'),normalMap:T('rubble_n',false),color:0xbbbbbb,roughness:.9,vertexColors:true});
+
+// street: reflective water underneath, a wet road on top that lets it through in the puddles
+const mask=canvas(512,1024,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);
+  for(let i=0;i<46;i++){const x=rnd(w),y=rnd(h),r=rnd(58,14);for(let j=0;j<9;j++){const px=x+rnd(r,-r),py=y+rnd(r*2,-r*2),g=c.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba(20,20,20,.95)');g.addColorStop(.7,'rgba(40,40,40,.8)');g.addColorStop(1,'rgba(60,60,60,0)');c.fillStyle=g;c.fillRect(px-r,py-r,r*2,r*2)}}},false);
+mask.repeat.set(1,4);
+const roadMat=std({map:T('road',true,4,70),normalMap:T('road_n',false,4,70),color:0x8d918c,roughness:.42,metalness:.1,alphaMap:mask,transparent:true});
+const flat=(w,h,m,y,z=-130)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);o.rotation.x=-Math.PI/2;o.position.set(0,y,z);o.receiveShadow=true;scene.add(o);return o};
+const road=flat(18,320,roadMat,0);road.renderOrder=1;
+const mirror=new Reflector(new THREE.PlaneGeometry(18,320),{textureWidth:768,textureHeight:768,color:0x777f7a,clipBias:.003});mirror.rotation.x=-Math.PI/2;mirror.position.set(0,-.02,-130);scene.add(mirror);
+const bed=flat(18,320,std({color:0x111916,roughness:.28,metalness:.4,envMapIntensity:.45}),-.03);
+for(const s of[-1,1]){const o=flat(60,320,std({map:T('moss',true,12,64),color:0x9aa58a,roughness:1}),-.04);o.position.x=s*39}
+// painted centre line, broken kerbs and rubble
+const paintMat=std({color:0xb59a46,roughness:.5,transparent:true,opacity:.75});
+for(let z=6;z>-200;z-=6)flat(.16,rnd(3,1.6),paintMat,.006,z).renderOrder=2;
+for(let z=14;z>-215;z-=2.6)for(const s of[-1,1])box(.5,.28,2.4,conc[0],s*(9.1+rnd(.15)),.1+rnd(.06,-.05),z,rnd(.05,-.05),rnd(.06,-.06),rnd(.08,-.08),.5);
+for(let i=0;i<900;i++){const s=rnd()<.5?-1:1,r=Math.pow(rnd(),3)*.9+.08;put(new THREE.DodecahedronGeometry(r,0),rnd()<.5?rubble:conc[0],s*rnd(12.6,6+rnd(3)),r*.4,rnd(12,-205),rnd(3),rnd(3),rnd(3),.6)}
+
+// buildings: real floors, columns, recessed rooms, broken glass and exposed tops
+const walls=[];
+for(const side of[-1,1])for(let z=14;z>-225;){const bays=Math.floor(rnd(6,3)),bw=2.7,d=bays*bw,floors=Math.floor(rnd(11,4)),fh=2.9,face=side*(12.5+rnd(1.6)),m=conc[Math.floor(rnd(3))],cz=z-d/2,deep=9,back=face+side*deep/2;
+  box(deep-1.6,floors*fh,d-.3,inside,face+side*(deep/2+.6),floors*fh/2,cz);
+  box(.4,floors*fh,.45,m,back+side*deep/2,floors*fh/2,z-.2);
+  for(const e of[z-.15,z-d+.15])box(deep,floors*fh,.3,m,back,floors*fh/2,e);
+  for(let f=0;f<=floors;f++){const top=f===floors;box(top?deep*.7:1.5,.38,top?d*rnd(.9,.4):d+.18,m,face+side*(top?deep*.35:.62),f*fh+.05,top?cz+rnd(1.5,-1.5):cz,0,0,top?side*rnd(.05,-.05):0)}
+  for(let b=0;b<=bays;b++){const pz=z-b*bw;box(.55,floors*fh,.55,m,face+side*.2,floors*fh/2,pz);
+    for(let k=0;k<3;k++)box(.05,rnd(2,.4),.05,steel,face+side*(.1+rnd(.3)),floors*fh+rnd(.9,.3),pz+rnd(.2,-.2),rnd(.5,-.5),0,rnd(.5,-.5))}
+  for(let f=0;f<floors;f++)for(let b=0;b<bays;b++){const y=f*fh+.25,pz=z-b*bw-bw/2,x=face+side*.32,r=rnd();
+    if(r<.14)continue;
+    box(.28,.75,bw-.5,m,face+side*.2,y+.35,pz);
+    for(const dz of[-1,0,1])box(.08,1.9,.07,steel,x,y+1.65,pz+dz*1.1);
+    box(.08,.07,2.3,steel,x,y+2.55,pz);
+    for(const dz of[-.55,.55]){const q=rnd();if(q<.45)box(.02,1.85,1.04,glass,x+side*.03,y+1.65,pz+dz,0,rnd(.03,-.03),0);
+      else if(q<.7){const g=new THREE.BufferGeometry().setFromPoints([V(0,-.92,-.52),V(0,-.92,.52),V(0,rnd(.6,-.6),rnd(.5,-.5))]);g.computeVertexNormals();g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(6),2));put(g,glass,x,y+1.65,pz+dz)}}
+    if(r>.9)for(let k=0;k<3;k++)box(.1,.22,2.5,wood,face,y+1.1+k*.5,pz,rnd(.12,-.12),0,0)}
+  walls.push({side,face,z:cz,d,h:floors*fh});z-=d+rnd(3,.4)}
+box(7,36,7,conc[2],-9,11,-112,0,0,-.82);
+for(let f=-14;f<18;f+=2.9){const a=-.82;box(7.5,.35,7.5,conc[0],-9-Math.sin(a)*f,11+Math.cos(a)*f,-112,0,0,a)}
+// street lamps and radio tower
+for(let z=-4,i=0;z>-190;z-=24,i++){const s=i%2?1:-1,lean=s*rnd(.14,-.04);put(new THREE.CylinderGeometry(.09,.16,8,10),steel,s*8.4,4,z,0,0,lean);box(2,.12,.14,steel,s*7.4-Math.sin(lean)*4,7.9,z,0,0,lean)}
+for(const a of[-1,1])for(const b of[-1,1])box(.28,34,.28,steel,a*2,17,-196+b*2,-b*.055,0,a*.055);
+for(let y=3;y<33;y+=3.4){const s=4-y*.105;for(const k of[-1,1]){box(s,.12,.12,steel,0,y,-196+k*s/2);box(.12,.12,s,steel,k*s/2,y,-196);box(.08,s*1.3,.08,steel,0,y+1.7,-196+k*s/2,0,0,k*.86)}}
+// trees: branching trunks
+const bark=std({map:T('bark'),normalMap:T('bark_n',false),color:0x9a8a78,roughness:.95,vertexColors:true}),tips=[];
+const branch=(p,dir,len,r,depth)=>{const end=p.clone().addScaledVector(dir,len),g=new THREE.CylinderGeometry(r*.68,r,len,depth>1?10:6);
+  g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0,1,0),dir));const c=p.clone().add(end).multiplyScalar(.5);put(g,bark,c.x,c.y,c.z,0,0,0,.6);
+  if(!depth){tips.push(end);return}for(let i=0;i<3;i++)branch(end,dir.clone().add(V(rnd(.9,-.9),rnd(.6,-.25),rnd(.9,-.9))).normalize(),len*rnd(.8,.62),r*.6,depth-1)};
+for(let i=0;i<15;i++)branch(V((i%2?1:-1)*rnd(10.5,7.4),0,-i*13-5+rnd(4,-4)),V(rnd(.15,-.15),1,rnd(.15,-.15)).normalize(),rnd(3.6,2.4),rnd(.38,.22),3);
+flush();
+
+// foliage
+const leaves=canvas(256,256,c=>{for(let i=0;i<46;i++){const x=128+rnd(100,-100),y=128+rnd(100,-100),r=rnd(26,13),a=rnd(6.3),g=rnd(175,95);c.save();c.translate(x,y);c.rotate(a);
+  c.fillStyle=`rgb(${g*rnd(.78,.5)},${g},${g*.32})`;c.beginPath();c.moveTo(-r,0);c.quadraticCurveTo(-r*.3,-r*.8,r,0);c.quadraticCurveTo(-r*.3,r*.8,-r,0);c.fill();
+  c.strokeStyle='rgba(215,230,150,.45)';c.lineWidth=1;c.beginPath();c.moveTo(-r,0);c.lineTo(r*.9,0);c.stroke();c.restore()}});
+const sway=(m,k=.07)=>{m.onBeforeCompile=s=>{s.uniforms.t=time;s.vertexShader='uniform float t;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>\ntransformed.x+=sin(t*1.6+instanceMatrix[3].z*.7+instanceMatrix[3].x)*${k}*uv.y;`)};return m};
+const dummy=new THREE.Object3D(),col=new THREE.Color();
+const scatter=(geo,mat,n,place,cast=true)=>{const im=new THREE.InstancedMesh(geo,mat,n);for(let i=0;i<n;i++){dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);place(dummy,i);dummy.updateMatrix();im.setMatrixAt(i,dummy.matrix);col.setHSL(rnd(.27,.16),rnd(.45,.2),rnd(.7,.4));im.setColorAt(i,col)}im.castShadow=cast;im.receiveShadow=true;scene.add(im);return im};
+const leafMat=sway(std({map:leaves,alphaTest:.45,side:THREE.DoubleSide,roughness:.6,envMapIntensity:.7}));
+const card=new THREE.PlaneGeometry(1,1);
+const vines=[];for(let i=0;i<190;i++){const w=walls[Math.floor(rnd(walls.length))];vines.push({w,z:w.z+rnd(w.d/2,-w.d/2),top:rnd(w.h*.85,2),r:rnd(1.7,.4)})}
+scatter(card,leafMat,17000,(o,i)=>{const v=vines[i%vines.length],y=Math.pow(rnd(),1.4)*v.top;o.position.set(v.w.face-v.w.side*rnd(.3,.02),y,v.z+Math.sin(y*.9+i%7)*.4+rnd(v.r,-v.r)*(1-y/v.top*.7));o.rotation.set(rnd(.5,-.5),-v.w.side*Math.PI/2+rnd(.7,-.7),rnd(3,-3));o.scale.setScalar(rnd(.95,.35))});
+scatter(card,leafMat,11000,(o,i)=>{const p=tips[i%tips.length];o.position.set(p.x+rnd(.9,-.9),p.y+rnd(.7,-.6),p.z+rnd(.9,-.9));o.rotation.set(rnd(3),rnd(3),rnd(3));o.scale.setScalar(rnd(1,.45))});
+const blade=new THREE.PlaneGeometry(.055,1,1,4);blade.translate(0,.5,0);
+{const p=blade.attributes.position,c=[];for(let i=0;i<p.count;i++){const y=p.getY(i);p.setX(i,p.getX(i)*(1-y*.92));p.setZ(i,y*y*.42);const k=.25+y*.85;c.push(k,k,k*.8)}blade.setAttribute('color',new THREE.Float32BufferAttribute(c,3));blade.computeVertexNormals()}
+const tufts=[];for(let i=0;i<850;i++){const s=rnd()<.5?-1:1;tufts.push([rnd()<.82?s*rnd(11,4.4):rnd(4.4,-4.4),rnd(12,-205)])}
+scatter(blade,sway(std({side:THREE.DoubleSide,vertexColors:true,color:0x9bb060,roughness:.75}),.12),24000,(o,i)=>{const t=tufts[i%tufts.length],edge=Math.abs(t[0])>4.4;o.position.set(t[0]+rnd(.35,-.35),0,t[1]+rnd(.35,-.35));o.rotation.set(rnd(.4,-.4),rnd(6.3),rnd(.4,-.4));o.scale.set(1,rnd(edge?1.2:.42,.18),1)},false);
+scatter(card,leafMat,2200,(o)=>{const s=rnd()<.5?-1:1;o.position.set(s*rnd(12,3+rnd(5)),rnd(.05,.02),rnd(12,-200));o.rotation.set(-Math.PI/2,0,rnd(6.3));o.scale.setScalar(rnd(.8,.25))},false);
+
+// abandoned cars: rounded bodies from a side profile
+const rust=canvas(512,512,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);for(let i=0;i<420;i++){const x=rnd(w),y=rnd(h),r=Math.pow(rnd(),3)*46+2;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${rnd(120,70)},${rnd(60,35)},20,.95)`);g.addColorStop(1,'rgba(120,70,30,0)');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}});
+const paints=[0x8c3f24,0x5f7a78,0xa38a3a,0x55606a].map(color=>std({color,map:rust,roughness:.42,metalness:.55,vertexColors:true}));
+const rubber=std({color:0x111312,roughness:.9,vertexColors:true}),chrome=std({color:0x777a74,roughness:.3,metalness:1,vertexColors:true}),mossM=std({map:T('moss'),color:0x9fb070,roughness:1,vertexColors:true});
+const prof=(pts,width)=>{const s=new THREE.Shape();s.moveTo(...pts[0]);for(const p of pts.slice(1))p.length>2?s.quadraticCurveTo(...p):s.lineTo(...p);
+  const g=new THREE.ExtrudeGeometry(s,{depth:width,bevelEnabled:true,bevelThickness:.16,bevelSize:.12,bevelSegments:4,curveSegments:10});g.translate(0,0,-width/2);g.rotateY(Math.PI/2);return g};
+[[-4.6,-9,.25],[5,-27,-.5],[-3.5,-52,1.3],[4.2,-68,.1],[-5.5,-88,-.2],[3,-104,.9],[-2.8,-136,-.7],[5.2,-152,.2]].forEach(([x,z,r],i)=>{const p=paints[i%4],c=Math.cos(r),s=Math.sin(r),at=(lx,lz)=>[x+lx*c+lz*s,z-lx*s+lz*c];
+  const part=(g,m,lx,y,lz)=>{g.rotateY(r);const[px,pz]=at(lx,lz);put(g,m,px,y,pz,0,0,0,.45)};
+  part(prof([[-2.25,.5],[-2.3,.95,-2.05,1.05],[-1.1,1.18],[1.35,1.18],[2.25,1.02,2.28,.75],[2.2,.5],[1.85,.5],[1.45,1.02,1.05,.5],[-1.05,.5],[-1.45,1.02,-1.85,.5]],1.82),p,0,0,0);
+  part(prof([[-1.15,1.16],[-.55,1.82,-.2,1.86],[.75,1.86],[1.15,1.82,1.6,1.16]],1.62),glass,0,0,0);
+  part(new THREE.BoxGeometry(1.86,.09,1.2),p,0,1.94,-.25);
+  for(const a of[-1,1]){for(const b of[-.55,.35]){part(new THREE.BoxGeometry(.06,.72,.09),p,a*.94,1.52,b)}
+    for(const b of[-1.45,1.45]){const t=new THREE.TorusGeometry(.3,.17,12,22);t.rotateY(Math.PI/2);part(t,rubber,a*.92,.45,b);const h=new THREE.CylinderGeometry(.2,.2,.14,16);h.rotateZ(Math.PI/2);part(h,chrome,a*.96,.45,b)}
+    part(new THREE.BoxGeometry(.34,.14,.07),chrome,a*.6,.86,-2.38)}
+  for(const b of[-2.36,2.38])part(new THREE.BoxGeometry(1.9,.18,.16),chrome,0,.6,b);
+  for(let k=0;k<22;k++){const g=new THREE.DodecahedronGeometry(rnd(.2,.08),1);g.scale(1,.3,1);part(g,mossM,rnd(.8,-.8),1.99,rnd(.4,-.9))}});
+flush();
+
+// sagging cables
+for(let z=-8;z>-190;z-=17){const y=rnd(15,10);const curve=new THREE.QuadraticBezierCurve3(V(-13,y,z),V(0,y-rnd(7,3),z-rnd(5)),V(13,y+rnd(2,-2),z-rnd(9)));scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve,30,.035,5),rubber))}
+const beacon=new THREE.Mesh(new THREE.SphereGeometry(.5,12,12),new THREE.MeshBasicMaterial({color:new THREE.Color(6,1.2,.6),fog:false}));beacon.position.set(0,35,-196);scene.add(beacon);
+const glow=new THREE.PointLight(0xff5a33,160,55);glow.position.copy(beacon.position);scene.add(glow);
+
+// drifting mist, soft light shafts, rain, splashes, spores, birds
+const soft=canvas(128,128,c=>{const g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,128,128)});
+const mist=[];for(let i=0;i<34;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:soft,color:0xaebdb4,transparent:true,opacity:rnd(.16,.07),depthWrite:false}));s.position.set(rnd(10,-10),rnd(2,.3),-i*6+rnd(4,-4));s.scale.set(rnd(18,9),rnd(3.5,1.8),1);s.renderOrder=3;scene.add(s);mist.push(s)}
+const beam=canvas(128,256,(c,w,h)=>{for(let x=0;x<w;x++){const a=Math.pow(Math.sin(x/w*Math.PI),3);const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,`rgba(255,226,170,${a})`);g.addColorStop(1,'rgba(255,226,170,0)');c.fillStyle=g;c.fillRect(x,0,1,h)}});
+for(let i=0;i<12;i++){const o=new THREE.Mesh(new THREE.PlaneGeometry(rnd(5,2),34),new THREE.MeshBasicMaterial({map:beam,transparent:true,opacity:.09,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));o.position.set(rnd(9,-5),13,-i*16-12);o.rotation.z=-.42;scene.add(o)}
+const RAIN=still?0:3600,rp=new Float32Array(RAIN*6);
+const drop=(i,y)=>{const x=rnd(17,-17),z=rnd(8,-46);rp.set([x,y,z,x+.06,y+.62,z],i*6)};
+for(let i=0;i<RAIN;i++)drop(i,rnd(20));
+const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.BufferAttribute(rp,3));
+const rain=new THREE.LineSegments(rg,new THREE.LineBasicMaterial({color:0xcfe0da,transparent:true,opacity:.2,depthWrite:false}));rain.frustumCulled=false;rain.renderOrder=4;scene.add(rain);
+const rings=new THREE.InstancedMesh(new THREE.RingGeometry(.8,1,18).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xbfd0c8,transparent:true,opacity:.3,depthWrite:false}),still?0:90);rings.frustumCulled=false;rings.renderOrder=2;scene.add(rings);
+const splash=Array.from({length:90},()=>({x:rnd(8,-8),z:rnd(2,-26),a:rnd()}));
+const SP=600,sp=new Float32Array(SP*3);for(let i=0;i<SP;i++)sp.set([rnd(11,-11),rnd(9),rnd(6,-34)],i*3);
+const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+const spores=new THREE.Points(sg,new THREE.PointsMaterial({color:new THREE.Color(2.2,1.7,.7),map:soft,size:.085,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));spores.frustumCulled=false;scene.add(spores);
+const wing=new THREE.BufferGeometry().setFromPoints([V(0,0,-.12),V(.7,0,.06),V(0,0,.14)]);
+const birdMat=new THREE.MeshBasicMaterial({color:0x10140f,side:THREE.DoubleSide});
+const birds=Array.from({length:22},(_,i)=>{const g=new THREE.Group(),l=new THREE.Mesh(wing,birdMat),r=new THREE.Mesh(wing,birdMat);r.scale.x=-1;g.add(l,r);const home=V(rnd(6,-6),rnd(.7,.25),-38-rnd(9));g.position.copy(home);g.scale.setScalar(.5);scene.add(g);return{g,l,r,home,v:V(rnd(4,-4),rnd(5,2.5),-rnd(7,2)),p:rnd(6),age:0}});
+
+// finishing: bloom, then a colour grade with grain and vignette
+const rt=new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:4});
+const composer=new EffectComposer(renderer,rt);composer.addPass(new RenderPass(scene,camera));
+const bloom=new UnrealBloomPass(new THREE.Vector2(512,512),.42,.6,.92);composer.addPass(bloom);composer.addPass(new OutputPass());
+const grade=new ShaderPass({uniforms:{tDiffuse:{value:null},t:time},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+fragmentShader:`uniform sampler2D tDiffuse;uniform float t;varying vec2 v;void main(){vec2 q=v-.5;float r=dot(q,q);
+vec3 c=vec3(texture2D(tDiffuse,v+q*r*.006).r,texture2D(tDiffuse,v).g,texture2D(tDiffuse,v-q*r*.006).b);
+float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,.9);c+=mix(vec3(-.012,.008,.012),vec3(.025,.008,-.022),l);c=(c-.5)*1.07+.5;
+c*=1.-r*.55;c+=(fract(sin(dot(v*vec2(913.1,477.7)+fract(t),vec2(12.9,78.2)))*43758.5)-.5)*.035;gl_FragColor=vec4(c,1.);}`});
+composer.addPass(grade);
+
+let mx=0,my=0,progress=0,cur=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1});
+const onScroll=()=>progress=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);
+addEventListener('scroll',onScroll,{passive:true});onScroll();cur=progress;
+let torchOn=true;const flip=()=>{torchOn=!torchOn;torch.intensity=torchOn?520:0;$('torch').setAttribute('aria-pressed',torchOn)};
+$('torch').onclick=flip;addEventListener('keydown',e=>{if(e.key.toLowerCase()==='f'&&!e.ctrlKey&&!e.metaKey)flip()});
+const apply=()=>{const pr=Math.min(devicePixelRatio,high?1.5:1);renderer.setPixelRatio(pr);renderer.setSize(innerWidth,innerHeight,false);composer.setPixelRatio(pr);composer.setSize(innerWidth,innerHeight);
+  camera.aspect=innerWidth/innerHeight;camera.fov=camera.aspect<.8?76:60;camera.updateProjectionMatrix();
+  mirror.visible=high;bed.visible=!high;sun.castShadow=high;$('quality').setAttribute('aria-pressed',high)};
+$('quality').onclick=()=>{high=!high;apply()};addEventListener('resize',apply);apply();
+
+const clock=new THREE.Clock();let nextFlash=9,flew=0;
+renderer.setAnimationLoop(()=>{
+  const dt=Math.min(clock.getDelta(),.05);if(!still)time.value+=dt;const t=time.value;
+  cur+=(progress-cur)*(still?1:Math.min(1,dt*3.5));
+  const z=9-cur*168;
+  camera.position.set(Math.sin(cur*9)*1.3,2.5+(still?0:Math.sin(z*2.2)*.05),z);
+  camera.rotation.set(.07-my*.05+Math.pow(cur,6)*.22,-mx*.1,0,'YXZ');
+  torch.target.position.set(mx*5,-my*3.5,-10);
+  sky.position.copy(camera.position);
+  sun.position.set(14,38,z-45);sun.target.position.set(0,0,z-25);
+  rain.position.z=spores.position.z=rings.position.z=z-9;rain.position.z+=0;
+  for(let i=0;i<RAIN;i++){const k=i*6;rp[k+1]-=18*dt;rp[k+4]-=18*dt;if(rp[k+1]<0)drop(i,rnd(21,16))}
+  rg.attributes.position.needsUpdate=true;
+  for(let i=0;i<rings.count;i++){const s=splash[i];s.a+=dt*1.8;if(s.a>1){s.a=0;s.x=rnd(8,-8);s.z=rnd(2,-26)}dummy.position.set(s.x,.012,9+s.z);dummy.rotation.set(0,0,0);dummy.scale.setScalar(.02+s.a*.22*(1-s.a*.3));dummy.updateMatrix();rings.setMatrixAt(i,dummy.matrix)}
+  rings.instanceMatrix.needsUpdate=true;
+  if(!still){for(let i=0;i<SP;i++){const k=i*3;sp[k]+=Math.sin(t*.6+i)*.004;sp[k+1]+=dt*.11;if(sp[k+1]>9)sp[k+1]=0}sg.attributes.position.needsUpdate=true;
+    mist.forEach((s,i)=>s.position.x+=Math.sin(t*.12+i)*.006);
+    if(!flew&&z<-18)flew=t;
+    if(flew&&z>-6){flew=0;birds.forEach(b=>{b.g.position.copy(b.home);b.age=0;b.g.visible=true})}
+    for(const b of birds){if(flew){b.age+=dt;b.g.position.addScaledVector(b.v,dt);b.g.rotation.y=Math.atan2(-b.v.x,-b.v.z);if(b.age>9)b.g.visible=false}const a=flew?Math.sin(t*13+b.p)*.8:.08;b.l.rotation.z=a;b.r.rotation.z=-a}
+    // one slow, soft flash now and then
+    if(t>nextFlash)nextFlash=t+rnd(26,14);
+    const q=t-(nextFlash-20);flash.value=q>0&&q<1.4?Math.sin(q/1.4*Math.PI)*.45:0;hemi.intensity=.7+flash.value*2}
+  beacon.visible=still||Math.sin(t*2.6)>0;glow.intensity=beacon.visible?160:0;
+  composer.render()});
+}catch(e){console.error(e);$('load')?.remove();$('world').remove();$('torch').remove();$('quality').remove()}
+</script>
+</body>
+</html>
